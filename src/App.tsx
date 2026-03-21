@@ -51,10 +51,10 @@ export default function App() {
   const removePoint = (id: number) =>
     setPoints(pts => pts.filter(p => p.id !== id));
 
-  const predictOne = async (point: Point): Promise<string> => {
+  const predictOne = async (point: Point): Promise<CropResult[]> => {
     const payload = Object.fromEntries(FIELDS.map(f => [f.name, Number(point.values[f.name])]));
     const response = await axios.post('http://127.0.0.1:5000/predict', payload);
-    return response.data.crop as string;
+    return response.data as CropResult[];
   };
 
     const handleAnalyzeAll = async () => {
